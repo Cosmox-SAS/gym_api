@@ -28,4 +28,9 @@ class MembershipNotification extends Model
     {
         return $this->belongsTo(Membership::class);
     }
+
+    public function member()
+    {
+        return $this->belongsTo(Member::class);
+    }
 }
