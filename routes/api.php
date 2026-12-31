@@ -17,6 +17,7 @@ use App\Http\Controllers\MembershipPlanController;
 use App\Http\Controllers\MembershipTypeController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\AccesController;
+use App\Http\Controllers\WhatsAppNotificationController;
 use App\Http\Controllers\PublicRegistrationController;
 use App\Http\Controllers\SubscriptionController;
 
@@ -79,6 +80,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Historial de ingresos (vista Ingresos)
     Route::get('/access/logs', [AccesController::class, 'getLogs']);
+
+    // Historial general de recordatorios por WhatsApp (vista Recordatorios)
+    Route::get('/whatsapp-notifications', [WhatsAppNotificationController::class, 'index']);
 
     Route::post('/members/{id}/fingerprint', [MemberController::class, 'storeFingerprint']);
     Route::post('/members/photos/upload', [MemberController::class, 'uploadInitialPhoto']);
